@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CatatAlir</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="shell mast-content">
+      <div class="brand"><span class="mark" aria-hidden="true"></span>CatatAlir</div>
+      <button type="button" id="demo" class="on-dark">Lihat contoh</button>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <h1>Gangguan aliran air</h1>
+      <p>Catat jam gangguan yang teramati dan rekap durasinya per titik.</p>
+    </header>
+    <p id="demo-notice" class="notice" hidden>Contoh sintetis. Data ini terpisah dari catatan yang tersimpan di perangkat ini.</p>
+    <div class="workspace">
+      <section class="editor panel" aria-labelledby="editor-title">
+        <div class="panel-title"><h2 id="editor-title">Tambah catatan</h2><span class="zone">WITA</span></div>
+        <form id="record-form" novalidate>
+          <fieldset id="record-fields">
+            <label for="location">Titik amatan</label>
+            <input id="location" type="text" list="locations" maxlength="64" placeholder="Misalnya Keran dapur kos" autocomplete="off" required>
+            <datalist id="locations"></datalist>
+            <label for="start">Mulai teramati</label>
+            <input id="start" type="datetime-local" required>
+            <label for="end">Akhir teramati</label>
+            <input id="end" type="datetime-local" required>
+            <p class="help">Gunakan waktu terakhir pengamatan jika aliran masih terganggu.</p>
+            <label for="note">Catatan <span class="optional">opsional</span></label>
+            <input id="note" type="text" maxlength="240" placeholder="Keterangan singkat">
+            <div class="actions">
+              <button type="submit" class="primary" id="save">Simpan catatan</button>
+              <button type="button" id="cancel" hidden>Batal ubah</button>
+            </div>
+          </fieldset>
+          <p class="status" role="status" id="form-status"></p>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="report-title">
+        <div class="panel-title report-title">
+          <div><h2 id="report-title">Rekap amatan</h2><p class="help" id="report-for"></p></div>
+          <button id="export" type="button" disabled>Unduh CSV</button>
+        </div>
+
+        <form id="filter" novalidate>
+          <fieldset id="filter-fields">
+            <div class="filter-grid">
+              <div class="choose"><label for="area">Pilih titik amatan</label><select id="area"></select></div>
+              <div><label for="from">Awal rekap</label><input type="date" id="from" required></div>
+              <div><label for="to">Akhir rekap</label><input type="date" id="to" required></div>
+              <button type="submit">Tampilkan</button>
+            </div>
+          </fieldset>
+          <p class="status" role="status" id="report-status" hidden></p>
+        </form>
+
+        <div class="empty" id="empty">
+          <h3>Belum ada catatan</h3>
+          <p>Simpan satu pengamatan untuk melihat rentang waktu dan durasi di sini.</p>
+        </div>
+        <div id="report" hidden>
+          <dl class="figures">
+            <div><dt>Durasi tercatat</dt><dd id="total"></dd></div>
+            <div><dt>Catatan masuk</dt><dd id="record-count"></dd></div>
+            <div><dt>Tumpang tindih dikeluarkan</dt><dd id="repeated"></dd></div>
+          </dl>
+          <section class="timeline-block" aria-labelledby="timeline-title">
+            <h3 id="timeline-title">Linimasa harian</h3>
+            <div class="time-axis" aria-hidden="true"><span></span><div><span>00.00</span><span>06.00</span><span>12.00</span><span>18.00</span><span>24.00</span></div><span></span></div>
+            <div id="timeline" class="timeline"></div>
+            <p class="help">Hari tanpa catatan menunjukkan belum ada pengamatan dalam jurnal.</p>
+          </section>
+          <details class="merged">
+            <summary id="merged-label">Rentang hasil penggabungan</summary>
+            <ol id="merged-list"></ol>
+          </details>
+          <section class="records-block" aria-labelledby="records-title">
+            <h3 id="records-title">Catatan dalam rentang ini</h3>
+            <p class="help" id="records-note" hidden>Belum ada catatan untuk periode ini.</p>
+            <ul id="records" class="records"></ul>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
